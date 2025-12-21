@@ -9,9 +9,11 @@ import { LevelSelectScreen } from "@/components/game/level-select-screen"
 import { IAConfigModal } from "@/components/game/ia-config-modal"
 import { GameHeader } from "@/components/game/game-header"
 import { FSMPanel } from "@/components/game/fsm-panel"
+import { FSMDiagram } from "@/components/game/fsm-diagram"
 import { PathfindingMetrics } from "@/components/game/pathfinding-metrics"
 import { TransitionTimeline } from "@/components/game/transition-timeline"
 import { StepByStepControls } from "@/components/game/step-by-step-controls"
+import { TutorialModal } from "@/components/game/tutorial-modal"
 import {
   type GameEngineState,
   createInitialState,
@@ -40,6 +42,7 @@ export default function PacManLab() {
   const [selectedGhost, setSelectedGhost] = useState<GhostName | "all">("all")
   const [activeTab, setActiveTab] = useState("fsm")
   const [configModalOpen, setConfigModalOpen] = useState(false)
+  const [tutorialModalOpen, setTutorialModalOpen] = useState(false)
   const [selectedLevel, setSelectedLevel] = useState(1)
   const [fps, setFps] = useState(60)
   const gameLoopRef = useRef<number | null>(null)
@@ -295,13 +298,17 @@ export default function PacManLab() {
         <LevelSelectScreen
           onSelectLevel={handleSelectLevel}
           onOpenConfig={() => setConfigModalOpen(true)}
-          onOpenTutorial={() => { }}
+          onOpenTutorial={() => setTutorialModalOpen(true)}
         />
         <IAConfigModal
           open={configModalOpen}
           onOpenChange={setConfigModalOpen}
           config={config}
           onConfigChange={handleConfigChange}
+        />
+        <TutorialModal
+          open={tutorialModalOpen}
+          onOpenChange={setTutorialModalOpen}
         />
       </>
     )
@@ -387,7 +394,12 @@ export default function PacManLab() {
               </TabsList>
 
               <TabsContent value="fsm" className="mt-4">
-                {/* FSM Visualizer removed - component doesn't exist */}
+                <FSMDiagram
+                  currentStates={gameState.ghosts.map((g) => ({
+                    name: g.name,
+                    state: g.state,
+                  }))}
+                />
               </TabsContent>
 
               <TabsContent value="algorithms" className="mt-4">
