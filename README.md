@@ -292,8 +292,8 @@ Este proyecto fue desarrollado como herramienta educativa para la Universidad Na
 
 ## Licencia
 
-Copyright (c) 2025 Sebastián Huaypar Acurio
+Copyright (c) 2025 Sebastián Huaypar Acurio, Isaac Martel,Cesar Correa, Dylan Quintanilla , Jefferson Rondan
 
-Este proyecto fue desarrollado por Sebastián Huaypar Acurio para el curso de Ingeniería de Software en la Universidad Nacional de Ingeniería como plataforma educativa de Inteligencia Artificial.
+Este proyecto fue desarrollado por el Grupo 2 de la Universidad Nacional de Ingeniería asignado para el curso de Ingeniería de Software en la Universidad Nacional de Ingeniería como plataforma educativa de Inteligencia Artificial.
 
 Todos los derechos reservados.
